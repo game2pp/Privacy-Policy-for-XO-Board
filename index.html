@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Privacy Policy - XO Board</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    :root{
+      /* XO Board — Dark Neon (X/O) Theme */
+      --bg1:#07070a;      /* near-black */
+      --bg2:#0b0b14;      /* deep navy */
+
+      --card: rgba(255,255,255,.08);
+      --stroke: rgba(255,255,255,.14);
+
+      --title:#ffffff;
+      --text: rgba(255,255,255,.88);
+      --muted: rgba(255,255,255,.66);
+
+      /* X (blue) + O (orange) accents */
+      --accent:#4da3ff;   /* blue */
+      --accent2:#ff8a2a;  /* orange */
+      --green:#28ff4a;    /* optional success */
+      --shadow: 0 22px 60px rgba(0,0,0,.55);
+      --radius: 22px;
+    }
+
+    *{ box-sizing:border-box; }
+
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 520px at 18% 10%, rgba(77,163,255,.16), transparent 60%),
+        radial-gradient(900px 520px at 85% 12%, rgba(255,138,42,.14), transparent 55%),
+        radial-gradient(900px 520px at 50% 115%, rgba(40,255,74,.08), transparent 55%),
+        linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+    }
+
+    .container{
+      max-width: 980px;
+      margin: auto;
+      padding: 26px 14px 44px;
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1px solid var(--stroke);
+      border-radius: 18px;
+      background: rgba(255,255,255,.05);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 30px rgba(0,0,0,.35);
+    }
+
+    .brand{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+
+    .brand h1{
+      margin:0;
+      font-size: clamp(1.25rem, 2.2vw, 1.9rem);
+      font-weight: 950;
+      letter-spacing:.6px;
+      line-height:1.05;
+      text-transform: uppercase;
+    }
+
+    .brand h1 .accent{
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent2) 100%);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color: transparent;
+      text-shadow: 0 0 22px rgba(77,163,255,.16);
+    }
+
+    .brand .sub{
+      font-size:.95rem;
+      font-weight:800;
+      color: rgba(255,255,255,.84);
+    }
+
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 8px;
+      justify-content:flex-end;
+    }
+
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+      color:#fff;
+      font-size: .92rem;
+      font-weight: 800;
+      white-space:nowrap;
+    }
+
+    .dot{
+      width:10px;height:10px;border-radius:50%;
+      background: var(--accent2);
+      box-shadow: 0 0 0 4px rgba(255,138,42,.14);
+    }
+
+    .panel{
+      margin-top: 16px;
+      border-radius: 24px;
+      overflow:hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      backdrop-filter: blur(10px);
+    }
+
+    .panel-head{
+      padding: 18px;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+      display:flex;
+      justify-content:space-between;
+      gap: 12px;
+      flex-wrap:wrap;
+      color:#fff;
+    }
+
+    .panel-head .title{
+      margin:0;
+      font-size: 1.05rem;
+      font-weight: 950;
+      letter-spacing:.2px;
+    }
+
+    .panel-head .date{
+      color: rgba(255,255,255,.75);
+      font-size: .92rem;
+      font-weight: 800;
+    }
+
+    .panel-body{
+      padding: 18px;
+      background: rgba(7,10,18,.72);
+    }
+
+    .lead{
+      margin: 0 0 12px;
+      font-weight: 650;
+      color: rgba(255,255,255,.90);
+    }
+
+    .rules{
+      display:flex;
+      gap: 10px;
+      flex-wrap:wrap;
+      margin: 14px 0 18px;
+    }
+
+    .pill{
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.07);
+      font-weight: 900;
+      color:#fff;
+    }
+
+    .pill.blue{
+      border-color: rgba(77,163,255,.28);
+      box-shadow: 0 0 0 4px rgba(77,163,255,.09) inset;
+    }
+    .pill.orange{
+      border-color: rgba(255,138,42,.26);
+      box-shadow: 0 0 0 4px rgba(255,138,42,.08) inset;
+    }
+
+    .summary{
+      border-left: 4px solid var(--accent);
+      background: rgba(77,163,255,.10);
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin: 14px 0 18px;
+      color: rgba(255,255,255,.90);
+    }
+
+    .section-title{
+      margin: 18px 0 8px;
+      font-weight: 950;
+      font-size: 1.05rem;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color:#fff;
+    }
+
+    .section-title::before{
+      content:"";
+      width:10px;height:10px;border-radius:3px;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent2) 100%);
+      box-shadow: 0 0 0 4px rgba(77,163,255,.10);
+    }
+
+    p, li{
+      line-height: 1.85;
+      margin: 0 0 12px;
+      color: rgba(255,255,255,.84);
+    }
+
+    ul{
+      padding-left: 18px;
+      margin: 0 0 10px;
+    }
+
+    a{ color: var(--accent); }
+
+    .divider{
+      height:1px;
+      background: rgba(255,255,255,.12);
+      margin: 18px 0;
+    }
+
+    footer{
+      text-align:center;
+      margin-top: 16px;
+      color: rgba(255,255,255,.72);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .hl{ font-weight: 950; color:#fff; }
+    .hl-blue{ color: var(--accent); font-weight: 950; }
+    .hl-orange{ color: var(--accent2); font-weight: 950; }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <div class="topbar">
+      <div class="brand">
+        <h1><span class="accent">XO BOARD</span></h1>
+        <div class="sub">Privacy Policy</div>
+      </div>
+
+      <div class="chips">
+        <div class="chip"><span class="dot"></span> 3×3 &amp; 4×4 Modes</div>
+        <div class="chip"><span class="dot"></span> Offline friendly</div>
+        <div class="chip"><span class="dot"></span> No account required</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <p class="title">Privacy Policy for XO Board</p>
+        <p class="date">Effective date: 2026-01-01</p>
+      </div>
+
+      <div class="panel-body">
+        <p class="lead">
+          <strong>XO Board</strong> is a fast, minimalist Tic Tac Toe-style game with
+          <span class="hl">3×3</span> and <span class="hl">4×4</span> boards.
+          Play solo against the CPU or enjoy local two-player matches.
+        </p>
+
+        <div class="rules" aria-hidden="true">
+          <div class="pill blue">3×3 → Connect 3 in a row</div>
+          <div class="pill orange">4×4 → Connect 4 in a row</div>
+        </div>
+
+        <div class="summary">
+          <strong>Summary:</strong> We do <span class="hl">not</span> collect personal information.
+          Any game data (like settings and stats) is stored <span class="hl">only on your device</span>.
+        </div>
+
+        <div class="section-title">1. Information We Collect</div>
+        <p>
+          <strong>XO Board</strong> does not collect, store, or share personal information such as your
+          name, email address, phone number, precise location, contacts, or photos.
+        </p>
+
+        <div class="section-title">2. Local Game Data</div>
+        <p>
+          To improve your experience, the game may save the following information
+          <strong>locally on your device</strong>:
+        </p>
+        <ul>
+          <li>Selected mode (3×3 or 4×4)</li>
+          <li>Sound / vibration settings</li>
+          <li>Optional stats (wins, losses, draws) if enabled</li>
+          <li>Last selected play type (vs CPU / 2 Players)</li>
+        </ul>
+        <p>
+          This data never leaves your device unless you manually back up your phone or transfer it using
+          your device’s built-in tools.
+        </p>
+
+        <div class="section-title">3. Ads &amp; Analytics</div>
+        <p>
+          <strong>XO Board</strong> is designed to work without requiring accounts.
+          If the app includes ads or analytics in your release, those third-party services may collect
+          limited device information as described in their own policies.
+        </p>
+        <p>
+          If you use a third-party SDK, we recommend reviewing the provider’s privacy policy and settings.
+        </p>
+
+        <div class="section-title">4. Internet &amp; Permissions</div>
+        <p>
+          The game can be played offline. If an internet permission is present, it is typically used only
+          for optional features such as ads, crash reporting, or updates.
+        </p>
+        <ul>
+          <li><span class="hl">No</span> access to contacts, photos, microphone, or camera is required.</li>
+        </ul>
+
+        <div class="section-title">5. Children’s Privacy</div>
+        <p>
+          <strong>XO Board</strong> is suitable for general audiences. We do not knowingly collect personal
+          information from children.
+        </p>
+
+        <div class="section-title">6. Changes to This Policy</div>
+        <p>
+          We may update this Privacy Policy from time to time. When we do, we will update the effective date
+          at the top of this page.
+        </p>
+
+        <div class="section-title">7. Contact Us</div>
+        <p>
+          If you have questions about this Privacy Policy, you can contact us at:
+          <br />
+          <span class="hl-blue">Email:</span> <a href="mailto:your-email@example.com">your-email@example.com</a>
+        </p>
+
+        <div class="divider"></div>
+
+        <footer>
+          © <span id="year"></span> XO Board • All rights reserved
+        </footer>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
